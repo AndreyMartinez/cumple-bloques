@@ -5,7 +5,7 @@
 export const evento = {
   // Identificador del álbum en Firebase. Cámbialo por algo difícil de adivinar.
   id: 'cumple-bad373814583',
-  nombre: '[NOMBRE]',
+  nombre: 'Iker',
   edad: '[N]',
   frase: 'Ven a construir la fiesta con nosotros, bloque por bloque.',
   fecha: '[DÍA Y FECHA]',
@@ -14,17 +14,21 @@ export const evento = {
   // Déjalo vacío ('') para ocultarla.
   inicio: '2026-12-20T16:00',
   lugar: '[NOMBRE DEL LUGAR]',
-  direccion: '[DIRECCIÓN]',
-  // Enlace de Google Maps del lugar (botón "Cómo llegar").
-  mapa: 'https://maps.google.com',
+  direccion: 'Calz. de la Viga 1390, El Sifón, Iztapalapa, 09400 Ciudad de México, CDMX',
+  // Lo que se busca en Google Maps para el mapa y el botón "Abrir en Google Maps".
+  // Puede ser la dirección o el nombre del lugar con su dirección.
+  mapa: 'Calz. de la Viga 1390, El Sifón, Iztapalapa, 09400 Ciudad de México, CDMX',
 };
 
-// Niños que aparecen en el filtro de la galería y al subir fotos.
+// Etiquetas para marcar y filtrar fotos (al subir y en la galería).
+// Son genéricas porque no sabemos qué invitados van a ir; puedes agregar nombres después.
+// Si cambias un id, las fotos ya marcadas con el anterior dejan de aparecer en ese filtro.
 export const ninos: { id: string; nombre: string }[] = [
-  { id: 'n1', nombre: 'Niño 1' },
-  { id: 'n2', nombre: 'Niño 2' },
-  { id: 'n3', nombre: 'Niño 3' },
-  { id: 'n4', nombre: 'Niño 4' },
+  { id: 'iker', nombre: 'Iker' },
+  { id: 'amigos', nombre: 'Amigos' },
+  { id: 'familia', nombre: 'Familia' },
+  { id: 'pastel', nombre: 'Pastel' },
+  { id: 'juegos', nombre: 'Juegos' },
 ];
 
 // Configuración web de tu proyecto de Firebase:

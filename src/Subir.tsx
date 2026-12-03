@@ -127,7 +127,7 @@ export default function Subir() {
           <input id="autor" type="text" maxLength={40} value={autor} onChange={(e) => setAutor(e.target.value)} placeholder="Ej. Papá de Sofi" />
         </div>
         <fieldset>
-          <legend>¿Quién sale en las fotos?</legend>
+          <legend>¿Qué hay en las fotos? <span className="opcional">(opcional)</span></legend>
           <div className="chips">
             {ninos.map((n, i) => (
               <button key={n.id} type="button" className={`chip${marcados.includes(n.id) ? ' on' : ''}`}

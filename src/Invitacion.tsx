@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { evento } from './config';
 import { Icono } from './Iconos';
-import { Confeti, Tacos, Torre, colores } from './Bloques';
+import { Confeti, NombreBloques, Tacos, Torre, colores } from './Bloques';
 
 function useAhora(cada = 30_000) {
   const [ahora, setAhora] = useState(Date.now);
@@ -79,7 +79,11 @@ export default function Invitacion() {
       <header className="cab heroe" style={{ background: colores.rojo }}>
         <span className="sobre">ESTÁS INVITADO</span>
         <Torre edad={evento.edad} />
-        <h1>¡{evento.nombre} cumple {evento.edad}!</h1>
+        <h1 className="titulo">
+          <span className="solo-lector">¡{evento.nombre} cumple {evento.edad}!</span>
+          <NombreBloques texto={evento.nombre} />
+          <span className="cumple" aria-hidden="true">¡cumple {evento.edad} {evento.edad === '1' ? 'año' : 'años'}!</span>
+        </h1>
         <p>{evento.frase}</p>
       </header>
       <main>
@@ -97,9 +101,21 @@ export default function Invitacion() {
             </div>
           ))}
         </div>
-        <a className="btn claro" href={evento.mapa} target="_blank" rel="noreferrer">
-          <Icono n="lugar" t={20} />Cómo llegar
-        </a>
+        {evento.mapa && (
+          <section className="mapa" aria-label="Ubicación en el mapa">
+            <Tacos color={colores.blanco} n={6} className="mini-tacos" />
+            <div className="mapa-marco">
+              <iframe
+                title={`Mapa: ${evento.lugar}`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(evento.mapa)}&z=16&output=embed`}
+                loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </div>
+            <a className="btn morado" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evento.mapa)}`}
+              target="_blank" rel="noreferrer">
+              <Icono n="lugar" t={20} />Abrir en Google Maps
+            </a>
+          </section>
+        )}
         <section className="pase" aria-labelledby="pase-t">
           <div className="pase-cab">
             <Icono n="entrada" t={22} />

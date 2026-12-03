@@ -66,6 +66,32 @@ export function Torre({ edad }: { edad: string }) {
   );
 }
 
+// Nombre armado con un bloque por letra; caen uno tras otro después de la torre.
+// Es decorativo: el texto real del título lo lee el lector de pantalla aparte.
+const coloresLetras = [colores.amarillo, colores.azul, colores.verde, colores.naranja, colores.morado, colores.celeste, colores.lima];
+const giros = [-4, 3, -2, 4, -3, 2];
+
+export function NombreBloques({ texto, desde = 0.9 }: { texto: string; desde?: number }) {
+  let k = 0;
+  return (
+    <span className="nombre-bloques" aria-hidden="true">
+      {[...texto.toUpperCase()].map((letra, i) => {
+        if (letra.trim() === '') return <span key={i} className="hueco" />;
+        const color = coloresLetras[k % coloresLetras.length];
+        const giro = giros[k % giros.length];
+        k++;
+        return (
+          <span key={i} className="cae" style={v('--d', `${desde + i * 0.12}s`)}>
+            <span className="letra" style={{ background: color, color: textoSobre(color), transform: `rotate(${giro}deg)` }}>
+              {letra}
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 // Lluvia de bloquecitos. Se desmonta sola; para repetirla, cambia su `key`.
 export function Confeti({ cantidad = 34 }: { cantidad?: number }) {
   const [vivo, setVivo] = useState(true);

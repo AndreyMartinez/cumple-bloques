@@ -96,7 +96,7 @@ export default function Galeria() {
       <main>
         {!configurado && <p className="nota demo">Estas son ilustraciones de ejemplo. Las fotos reales aparecen al conectar Firebase.</p>}
         <section>
-          <h2 className="sub">¿A quién buscas?</h2>
+          <h2 className="sub">¿Qué quieres ver?</h2>
           <div className="ninos">
             {opciones.map((n, i) => {
               const fondo = n.id === 'todos' ? '#fff' : rueda[(i - 1) % rueda.length];
@@ -126,7 +126,7 @@ export default function Galeria() {
         {fotos !== null && !visibles.length && !error && (
           <div className="vacio">
             <div className="vacio-pila" aria-hidden="true"><span /><span /><span /></div>
-            <strong>{nino === 'todos' ? 'Todavía no hay fotos' : `Aún no hay fotos de ${nombreDe(nino)}`}</strong>
+            <strong>{nino === 'todos' ? 'Todavía no hay fotos' : `Aún no hay fotos en «${nombreDe(nino)}»`}</strong>
             <a className="btn verde chica" href="#subir"><Icono n="subir" t={18} />Sube la primera</a>
           </div>
         )}

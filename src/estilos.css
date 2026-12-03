@@ -54,6 +54,25 @@ img { max-width: 100%; }
 .heroe .sobre { align-self: center; }
 .heroe p { max-width: 30ch; }
 
+/* Nombre en bloques: una letra por bloque, con dos tacos arriba */
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.titulo { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; }
+.nombre-bloques { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; padding-top: 10px; }
+.nombre-bloques .hueco { width: 14px; }
+.letra {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 58px; height: 64px; padding: 0 8px; border: var(--borde); border-radius: 7px;
+  font: 700 46px/1 Fredoka, system-ui, sans-serif; text-shadow: none;
+  box-shadow: 0 4px 0 var(--tinta), inset 0 -6px 0 rgba(0,0,0,.16), inset 0 4px 0 rgba(255,255,255,.35);
+}
+.letra::before, .letra::after {
+  content: ''; position: absolute; top: -10px; width: 16px; height: 9px; background: inherit;
+  border: var(--borde); border-bottom: 0; border-radius: 4px 4px 0 0;
+}
+.letra::before { left: 18%; }
+.letra::after { right: 18%; }
+.cumple { font-size: 30px; }
+
 /* Torre de la invitación */
 .torre { width: min(100%, 300px); height: auto; margin: 4px 0 2px; overflow: visible; }
 .torre-edad { font: 700 50px Fredoka, sans-serif; fill: var(--tinta); }
@@ -94,6 +113,7 @@ main { padding: 22px 18px; display: flex; flex-direction: column; gap: 16px; }
 .btn.azul { background: var(--azul); color: #fff; }
 .btn.rojo { background: var(--rojo); color: #fff; }
 .btn.verde { background: var(--verde); color: #fff; }
+.btn.morado { background: var(--morado); color: #fff; }
 .btn.amarillo { background: var(--amarillo); color: var(--tinta); }
 .btn:focus-visible, .btn:focus-within:has(input:focus-visible), .tab:focus-visible, .nino:focus-visible, .chip:focus-visible,
 .tile:focus-visible, input:focus-visible, .redondo:focus-visible, .quitar:focus-visible, .soltar:focus-within {
@@ -125,6 +145,14 @@ main { padding: 22px 18px; display: flex; flex-direction: column; gap: 16px; }
 .dato strong { font-size: 18px; font-weight: 600; }
 .etq { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
 .extra { font-size: 14px; }
+
+/* Mapa */
+.mapa {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 12px;
+  background: var(--papel); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
+}
+.mapa-marco { overflow: hidden; border: var(--borde); border-radius: 10px; background: #E8E3D6; }
+.mapa iframe { display: block; width: 100%; height: 230px; border: 0; }
 
 /* Boleto */
 .pase {
