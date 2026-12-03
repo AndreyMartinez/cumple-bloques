@@ -320,6 +320,27 @@ legend { padding: 0; margin-bottom: 8px; }
   border-radius: 4px 4px 0 0;
 }
 
+/* ───────────── Haz la tuya ───────────── */
+.hecho-por {
+  display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px;
+  border: 2.5px dashed var(--tinta); border-radius: var(--radio); color: var(--tinta); text-decoration: none; font-size: 14px;
+}
+.hecho-por strong { display: block; font-size: 16px; }
+.hecho-por > span:nth-child(2) { flex: 1; }
+.hecho-ic, .incluye-ic {
+  display: flex; flex-shrink: 0; width: 38px; height: 38px; align-items: center; justify-content: center;
+  border: var(--borde); border-radius: 10px; background: var(--amarillo); color: var(--tinta);
+}
+.incluye { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.incluye li {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 15px;
+  background: var(--papel); border: var(--borde); border-radius: 12px; box-shadow: 0 3px 0 var(--tinta);
+}
+.contacto { display: flex; flex-direction: column; gap: 12px; }
+.contacto .sub { margin-bottom: 0; }
+.firma { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 18px Fredoka, sans-serif; }
+.volver { display: inline-flex; align-items: center; gap: 6px; align-self: center; color: var(--tinta); font-size: 14px; }
+
 /* ───────────── Movimiento reducido ───────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }

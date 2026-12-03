@@ -48,3 +48,15 @@ export const firebaseConfig = {
 
 // Límites de subida (también se validan en storage.rules).
 export const limites = { ladoMaximo: 1600, ladoMiniatura: 480, fotosPorEnvio: 30 };
+
+// Tus datos para quien quiera una invitación así. Aparecen en la sección "Haz la tuya".
+// Deja vacío ('') lo que no quieras mostrar; si todo queda vacío, la sección se oculta.
+export const desarrollador = {
+  nombre: '',
+  // Solo dígitos, con código de país. México: 52 + 10 dígitos, ej. '525512345678'.
+  whatsapp: '525610416895',
+  correo: 'raan.v98@gmail.com',
+  // Usuario sin @.
+  instagram: '',
+  web: '',
+};

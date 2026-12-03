@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { evento } from './config';
 import { Icono } from './Iconos';
+import { contactos } from './HazLaTuya';
 import { Confeti, NombreBloques, Tacos, Torre, colores } from './Bloques';
 
 function useAhora(cada = 30_000) {
@@ -135,6 +136,13 @@ export default function Invitacion() {
           <a className="btn azul" href="#fotos"><Icono n="foto" t={20} />Ver fotos</a>
           <a className="btn verde" href="#subir"><Icono n="subir" t={20} />Subir fotos</a>
         </div>
+        {contactos.length > 0 && (
+          <a className="hecho-por" href="#haz-la-tuya">
+            <span className="hecho-ic"><Icono n="estrella" t={18} /></span>
+            <span><strong>¿Quieres una invitación así?</strong> Haz la tuya para tu fiesta</span>
+            <Icono n="der" t={18} />
+          </a>
+        )}
       </main>
     </>
   );
