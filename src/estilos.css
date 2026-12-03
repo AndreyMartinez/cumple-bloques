@@ -27,6 +27,9 @@ img { max-width: 100%; }
 @media (min-width: 520px) {
   .app { box-shadow: 0 0 0 3px var(--tinta), 0 24px 60px rgba(27,27,31,.25); }
 }
+/* En computadora se ve todo más grande, con las mismas proporciones que en el celular. */
+@media (min-width: 1000px) and (min-height: 700px) { html { zoom: 1.2; } }
+@media (min-width: 1400px) and (min-height: 860px) { html { zoom: 1.35; } }
 .aviso { margin: 0; padding: 10px 16px; background: var(--amarillo); font-size: 14px; border-bottom: var(--borde); }
 
 /* ───────────── Bloques ───────────── */
@@ -124,15 +127,17 @@ main { padding: 22px 18px; display: flex; flex-direction: column; gap: 16px; }
 
 /* ───────────── Invitación ───────────── */
 .cuenta-reg { text-align: center; }
-.cubos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 10px; }
+.cubos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 10px; }
 .cubo {
   position: relative; color: #fff; border: var(--borde); border-radius: 12px; padding: 10px 4px 8px;
   display: flex; flex-direction: column; align-items: center; box-shadow: var(--sombra), inset 0 -5px 0 rgba(0,0,0,.15);
 }
 .cubo strong { font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .cubo span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-.cubo .mini-tacos { left: 18%; right: 18%; }
-.cubo .mini-tacos span { width: 20px; }
+.cubo .mini-tacos { left: 14%; right: 14%; }
+.tic { display: inline-block; animation: tic .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tic { from { transform: translateY(-7px) scale(1.18); } }
+.cubo .mini-tacos span { width: 18px; }
 .hoy { margin: 0; text-align: center; font: 700 22px Fredoka, sans-serif; background: var(--amarillo); border: var(--borde); border-radius: 14px; padding: 14px; box-shadow: var(--sombra); }
 
 .datos { display: flex; flex-direction: column; gap: 22px; padding-top: 10px; }

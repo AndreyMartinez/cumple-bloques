@@ -15,7 +15,7 @@ function useAhora(cada = 30_000) {
 
 // Cuenta regresiva en bloques. Se oculta si `evento.inicio` está vacío o la fiesta ya pasó.
 function CuentaRegresiva() {
-  const ahora = useAhora();
+  const ahora = useAhora(1000);
   const inicio = new Date(evento.inicio).getTime();
   if (!evento.inicio || Number.isNaN(inicio)) return null;
   const falta = inicio - ahora;
@@ -27,6 +27,7 @@ function CuentaRegresiva() {
     { n: Math.floor(falta / 86_400_000), t: 'días', c: colores.azul },
     { n: Math.floor(falta / 3_600_000) % 24, t: 'horas', c: colores.verde },
     { n: Math.floor(falta / 60_000) % 60, t: 'min', c: colores.naranja },
+    { n: Math.floor(falta / 1000) % 60, t: 'seg', c: colores.morado },
   ];
   return (
     <section className="cuenta-reg" aria-label="Cuenta regresiva">
@@ -35,7 +36,10 @@ function CuentaRegresiva() {
         {partes.map((p) => (
           <div key={p.t} className="cubo" style={{ background: p.c }}>
             <Tacos color={p.c} n={2} className="mini-tacos" />
-            <strong>{String(p.n).padStart(2, '0')}</strong>
+            {/* La clave cambia con el número, así el bloque de segundos "salta" en cada tic. */}
+            <strong key={p.t === 'seg' ? p.n : undefined} className={p.t === 'seg' ? 'tic' : undefined}>
+              {String(p.n).padStart(2, '0')}
+            </strong>
             <span>{p.t}</span>
           </div>
         ))}
@@ -48,7 +52,7 @@ function CuentaRegresiva() {
 // El QR de la entrada es ese mismo enlace, así en la puerta se ve de quién es.
 export default function Invitacion() {
   const p = new URLSearchParams(location.search);
-  const familia = p.get('f')?.slice(0, 60) || 'Invitación general';
+  const familia = p.get('f')?.slice(0, 60) || '¡Tu lugar está apartado!';
   const personas = p.get('n')?.replace(/\D/g, '').slice(0, 2);
   const [qr, setQr] = useState('');
   // El confeti sale solo la primera vez que se abre la invitación en esta visita.
@@ -77,7 +81,7 @@ export default function Invitacion() {
       {festejo && <Confeti />}
       <Tacos color={colores.rojo} />
       <header className="cab heroe" style={{ background: colores.rojo }}>
-        <span className="sobre">ESTÁS INVITADO</span>
+        <span className="sobre">PARA ALGUIEN MUY ESPECIAL</span>
         <Torre edad={evento.edad} />
         <h1 className="titulo">
           <span className="solo-lector">¡{evento.nombre} cumple {evento.edad}!</span>
@@ -124,7 +128,7 @@ export default function Invitacion() {
           <div className="qr">{qr ? <img src={qr} alt="Código QR de tu entrada" width={180} height={180} /> : null}</div>
           <div className="pase-pie">
             <strong>{familia}</strong>
-            <span>Muestra este QR en la puerta.{personas ? ` Vale para ${personas} ${personas === '1' ? 'persona' : 'personas'}.` : ''}</span>
+            <span>Te queremos aquí. Muestra este QR en la puerta.{personas ? ` Vale para ${personas} ${personas === '1' ? 'persona' : 'personas'}.` : ''}</span>
           </div>
         </section>
         <div className="dos">

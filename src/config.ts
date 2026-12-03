@@ -6,15 +6,16 @@ export const evento = {
   // Identificador del álbum en Firebase. Cámbialo por algo difícil de adivinar.
   id: 'cumple-bad373814583',
   nombre: 'Iker',
-  edad: '[N]',
+  edad: '7',
   frase: 'Ven a construir la fiesta con nosotros, bloque por bloque.',
-  fecha: '[DÍA Y FECHA]',
-  hora: '[HORA DE INICIO] a [HORA DE FIN]',
-  // Fecha y hora de inicio en formato AAAA-MM-DDTHH:MM (hora local). Activa la cuenta regresiva.
+  fecha: 'Sábado 5 de diciembre',
+  hora: '4:30 p.m.',
+  // Fecha y hora de inicio: AAAA-MM-DDTHH:MM más la zona horaria (-06:00 es Ciudad de México).
+  // Activa la cuenta regresiva y cuenta bien aunque el invitado abra la página desde otra zona.
   // Déjalo vacío ('') para ocultarla.
-  inicio: '2026-12-20T16:00',
-  lugar: '[NOMBRE DEL LUGAR]',
-  direccion: 'Calz. de la Viga 1390, El Sifón, Iztapalapa, 09400 Ciudad de México, CDMX',
+  inicio: '2026-12-05T16:30:00-06:00',
+  lugar: 'Calz. de la Viga 1390',
+  direccion: 'Col. El Sifón, Iztapalapa, 09400, CDMX',
   // Lo que se busca en Google Maps para el mapa y el botón "Abrir en Google Maps".
   // Puede ser la dirección o el nombre del lugar con su dirección.
   mapa: 'Calz. de la Viga 1390, El Sifón, Iztapalapa, 09400 Ciudad de México, CDMX',
