@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /eventos/{eventoId}/{carpeta}/{archivo} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      // Solo JPEG ya reducidos por el sitio: fotos de hasta 3 MB y miniaturas de hasta 400 KB.
+      allow create: if request.auth != null
+        && request.resource.contentType == 'image/jpeg'
+        && ((carpeta == 'fotos' && request.resource.size < 3 * 1024 * 1024)
+         || (carpeta == 'minis' && request.resource.size < 400 * 1024));
+      allow update, delete: if false;
+    }
+  }
+}

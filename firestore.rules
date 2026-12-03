@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada fiesta vive en eventos/{id}. No se puede listar "eventos",
+    // así que solo entra quien conoce el id (va dentro del sitio).
+    match /eventos/{eventoId}/fotos/{fotoId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['completa', 'mini', 'ninos', 'autor', 'creada'])
+        && request.resource.data.completa is string && request.resource.data.completa.size() < 600
+        && request.resource.data.mini is string && request.resource.data.mini.size() < 600
+        && request.resource.data.ninos is list && request.resource.data.ninos.size() <= 20
+        && request.resource.data.autor is string && request.resource.data.autor.size() <= 40
+        && request.resource.data.creada == request.time;
+      // Borrar o editar: solo tú, desde la consola de Firebase.
+      allow update, delete: if false;
+    }
+  }
+}
