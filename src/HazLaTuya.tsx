@@ -14,7 +14,7 @@ export const contactos = [
 ].filter(Boolean) as { icono: string; texto: string; clase: string; url: string }[];
 
 const incluye = [
-  { icono: 'entrada', texto: 'Invitación con cuenta regresiva y entrada con QR para cada familia' },
+  { icono: 'entrada', texto: 'Invitación con el nombre del festejado y cuenta regresiva' },
   { icono: 'lugar', texto: 'Mapa del lugar con botón directo a Google Maps' },
   { icono: 'foto', texto: 'Álbum compartido: los invitados suben fotos sin instalar nada' },
   { icono: 'bajar', texto: 'Descarga de todas las fotos en un solo archivo' },

@@ -159,28 +159,6 @@ main { padding: 22px 18px; display: flex; flex-direction: column; gap: 16px; }
 .mapa-marco { overflow: hidden; border: var(--borde); border-radius: 10px; background: #E8E3D6; }
 .mapa iframe { display: block; width: 100%; height: 230px; border: 0; }
 
-/* Boleto */
-.pase {
-  position: relative; margin-top: 8px; background: var(--amarillo); border: var(--borde); border-radius: 18px;
-  display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: var(--sombra);
-}
-/* Muescas del boleto a los lados de la línea punteada */
-.pase::before, .pase::after {
-  content: ''; position: absolute; bottom: 74px; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--fondo); border: var(--borde);
-}
-.pase::before { left: -12px; clip-path: inset(0 0 0 50%); }
-.pase::after { right: -12px; clip-path: inset(0 50% 0 0); }
-.pase-cab { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px; }
-.pase-cab h2 { margin: 0; font-size: 24px; }
-.qr { background: #fff; border: var(--borde); border-radius: 12px; padding: 10px; width: 204px; height: 204px; display: flex; }
-.qr img { width: 100%; height: 100%; image-rendering: pixelated; }
-.pase-pie {
-  align-self: stretch; margin-top: 16px; padding: 14px 16px 16px; border-top: 3px dashed var(--tinta);
-  display: flex; flex-direction: column; gap: 4px; min-height: 74px; justify-content: center;
-}
-.pase-pie strong { font-size: 19px; font-weight: 600; }
-.pase-pie span { font-size: 14px; }
 
 /* ───────────── Galería ───────────── */
 .ninos { display: flex; gap: 8px; overflow-x: auto; padding: 6px 4px 8px; margin: 0 -4px; scrollbar-width: none; }
@@ -319,6 +297,9 @@ legend { padding: 0; margin-bottom: 8px; }
   background: linear-gradient(90deg, var(--amarillo) 0 16px, transparent 16px 30px, var(--amarillo) 30px);
   border-radius: 4px 4px 0 0;
 }
+
+.recuerdos { text-align: center; margin-top: 6px; }
+.recuerdos .sub { margin-bottom: 12px; font-size: 20px; text-wrap: balance; }
 
 /* ───────────── Haz la tuya ───────────── */
 .hecho-por {

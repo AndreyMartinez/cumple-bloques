@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import QRCode from 'qrcode';
 import { evento } from './config';
 import { Icono } from './Iconos';
 import { contactos } from './HazLaTuya';
@@ -49,13 +48,7 @@ function CuentaRegresiva() {
   );
 }
 
-// El enlace de cada familia lleva sus datos: ...?f=Familia%20Pérez&n=4
-// El QR de la entrada es ese mismo enlace, así en la puerta se ve de quién es.
 export default function Invitacion() {
-  const p = new URLSearchParams(location.search);
-  const familia = p.get('f')?.slice(0, 60) || '¡Tu lugar está apartado!';
-  const personas = p.get('n')?.replace(/\D/g, '').slice(0, 2);
-  const [qr, setQr] = useState('');
   // El confeti sale solo la primera vez que se abre la invitación en esta visita.
   const [festejo] = useState(() => {
     try {
@@ -64,12 +57,6 @@ export default function Invitacion() {
     } catch { /* modo privado */ }
     return true;
   });
-
-  useEffect(() => {
-    const enlace = location.href.split('#')[0];
-    QRCode.toDataURL(enlace, { margin: 1, width: 360, color: { dark: '#1B1B1F', light: '#FFFFFF' } })
-      .then(setQr).catch(() => setQr(''));
-  }, []);
 
   const datos = [
     { icono: 'fecha', color: colores.azul, etiqueta: 'Fecha', valor: evento.fecha, extra: '' },
@@ -115,27 +102,19 @@ export default function Invitacion() {
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(evento.mapa)}&z=16&output=embed`}
                 loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
-            <a className="btn morado" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evento.mapa)}`}
+            <a className="btn morado" href={evento.enlaceMapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evento.mapa)}`}
               target="_blank" rel="noreferrer">
               <Icono n="lugar" t={20} />Abrir en Google Maps
             </a>
           </section>
         )}
-        <section className="pase" aria-labelledby="pase-t">
-          <div className="pase-cab">
-            <Icono n="entrada" t={22} />
-            <h2 id="pase-t">Tu entrada</h2>
-          </div>
-          <div className="qr">{qr ? <img src={qr} alt="Código QR de tu entrada" width={180} height={180} /> : null}</div>
-          <div className="pase-pie">
-            <strong>{familia}</strong>
-            <span>Te queremos aquí. Muestra este QR en la puerta.{personas ? ` Vale para ${personas} ${personas === '1' ? 'persona' : 'personas'}.` : ''}</span>
+        <section className="recuerdos" aria-labelledby="recuerdos-t">
+          <h2 id="recuerdos-t" className="sub">¡Ayúdanos a coleccionar recuerdos de este día!</h2>
+          <div className="dos">
+            <a className="btn azul" href="#fotos"><Icono n="foto" t={20} />Ver fotos</a>
+            <a className="btn verde" href="#subir"><Icono n="subir" t={20} />Subir fotos</a>
           </div>
         </section>
-        <div className="dos">
-          <a className="btn azul" href="#fotos"><Icono n="foto" t={20} />Ver fotos</a>
-          <a className="btn verde" href="#subir"><Icono n="subir" t={20} />Subir fotos</a>
-        </div>
         {contactos.length > 0 && (
           <a className="hecho-por" href="#haz-la-tuya">
             <span className="hecho-ic"><Icono n="estrella" t={18} /></span>

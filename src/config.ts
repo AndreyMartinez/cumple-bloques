@@ -14,11 +14,13 @@ export const evento = {
   // Activa la cuenta regresiva y cuenta bien aunque el invitado abra la página desde otra zona.
   // Déjalo vacío ('') para ocultarla.
   inicio: '2026-12-05T16:30:00-06:00',
-  lugar: 'Calz. de la Viga 1390',
-  direccion: 'Col. El Sifón, Iztapalapa, 09400, CDMX',
-  // Lo que se busca en Google Maps para el mapa y el botón "Abrir en Google Maps".
+  lugar: 'Lumy Magic, Suc. La Viga',
+  direccion: 'Calz. de la Viga 1390, Col. El Sifón, Iztapalapa, 09400, CDMX',
+  // Lo que se busca en Google Maps para el mapa de la invitación.
   // Puede ser la dirección o el nombre del lugar con su dirección.
   mapa: 'Calz. de la Viga 1390, El Sifón, Iztapalapa, 09400 Ciudad de México, CDMX',
+  // Enlace de "Compartir" de Google Maps para el botón. Si lo dejas vacío, el botón busca `mapa`.
+  enlaceMapa: 'https://maps.app.goo.gl/KdQP1ZDbG3EMaVJq9',
 };
 
 // Etiquetas para marcar y filtrar fotos (al subir y en la galería).
